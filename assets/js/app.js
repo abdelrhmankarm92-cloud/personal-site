@@ -100,6 +100,13 @@
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
+  // projects managed in the dashboard (Firestore) replace the built-in list when present
+  window.addEventListener("nexora:projects", function (e) {
+    if (!Array.isArray(e.detail) || !e.detail.length) return;
+    PROJECTS = e.detail;
+    renderAll();
+  });
+
   var activeCat = "all";
 
   function renderAll() {
