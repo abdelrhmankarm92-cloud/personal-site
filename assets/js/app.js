@@ -10,9 +10,15 @@
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function lookup(key, l) {
+    var pack = DICT[l] || {};
+    return Object.prototype.hasOwnProperty.call(pack, key) ? pack[key] : null;
+  }
   function t(key) {
-    var pack = DICT[lang] || DICT.ar || {};
-    return Object.prototype.hasOwnProperty.call(pack, key) ? pack[key] : (DICT.ar[key] || key);
+    var v = lookup(key, lang);
+    if (v !== null) return v;
+    v = lookup(key, "ar");
+    return v !== null ? v : key;
   }
 
   /* ---------------------------------------------------------------- language */
@@ -31,8 +37,19 @@
     html.dir = lang === "ar" ? "rtl" : "ltr";
     try { localStorage.setItem(STORE_KEY, lang); } catch (e) {}
 
-    $$("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
-    $$("[data-i18n-html]").forEach(function (el) { el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+    $$("[data-i18n]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      if (!el.hasAttribute("data-i18n-ar")) el.setAttribute("data-i18n-ar", el.textContent);
+      var v = lookup(key, lang);
+      if (v !== null) el.textContent = v;
+      else el.textContent = el.getAttribute("data-i18n-ar");
+    });
+    $$("[data-i18n-html]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-html");
+      if (!el.hasAttribute("data-i18n-ar")) el.setAttribute("data-i18n-ar", el.innerHTML);
+      var v = lookup(key, lang);
+      el.innerHTML = v !== null ? v : el.getAttribute("data-i18n-ar");
+    });
     $$("[data-lang-btn]").forEach(function (b) {
       b.classList.toggle("is-on", b.getAttribute("data-lang-btn") === lang);
     });
@@ -64,6 +81,9 @@
           '<div class="card__foot">' +
             '<a class="card__visit" href="' + esc(p.url) + '" target="_blank" rel="noopener">' +
               esc(t("work.visit")) + arrow() +
+            '</a>' +
+            '<a class="card__visit" style="color:var(--muted)" href="project.html?id=' + esc(p.id) + '">' +
+              esc(t("work.details")) + arrow() +
             '</a>' +
           '</div>' +
         '</div>' +
