@@ -1,6 +1,19 @@
 /* Request form -> WhatsApp message (works with no network services; Firestore capture is optional). */
 (function () {
   var WA = "201286656319";
+
+  function saveRequest(payload) {
+    try {
+      import("/assets/js/fb.js").then(function (m) {
+        return m.fb().then(function (fbx) {
+          return fbx.f.addDoc(fbx.f.collection(fbx.db, "requests"), Object.assign({}, payload, {
+            status: "new", createdAt: fbx.f.serverTimestamp(), source: "request.html"
+          }));
+        });
+      }).catch(function () {});
+    } catch (err) {}
+  }
+
   var form = document.getElementById("reqForm");
   if (!form) return;
   form.addEventListener("submit", function (e) {
@@ -24,12 +37,8 @@
       "الخصائص: " + (feats.length ? feats.join("، ") : "لسه مش محددة"),
       "الوصف: " + desc
     ];
-    // let the dashboard capture the request when Firestore is reachable; never block WhatsApp
-    try {
-      window.dispatchEvent(new CustomEvent("nexora:request", {
-        detail: { name: name, contact: contact, type: g("type"), budget: g("budget"), features: feats, desc: desc }
-      }));
-    } catch (err) {}
+    // store it for the dashboard when Firestore is reachable; never block WhatsApp
+    saveRequest({ name: name, contact: contact, type: g("type"), budget: g("budget"), features: feats, desc: desc });
     if (note) { note.textContent = "بنتفتح واتساب بالرسالة… لو مفتحش اضغط الزر مرة تانية."; note.style.color = ""; }
     window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
   });
