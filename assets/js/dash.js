@@ -180,6 +180,25 @@ async function saveService(e) {
   } catch (err) { msg("مش قادر أحفظ: " + (err.code || err.message), "err"); }
 }
 
+async function seedServices() {
+  const SRC = [
+    ["تصميم وتطوير مواقع الويب","Website design and development","موقع تعريفي سريع لمشروعك أو شركتك: صفحات واضحة، نموذج تواصل، وظهور محترم على جوجل.","A fast site for your project or company: clear pages, a contact form and a proper presence on Google."],
+    ["تصميم المتاجر الإلكترونية","Online store design","متجر يعرض منتجاتك بالأقسام والأسعار، ويستقبل الطلبات على واتساب أو داخل الموقع.","A store that shows your products with categories and prices and takes orders on WhatsApp or on the site."],
+    ["صفحات الهبوط","Landing pages","صفحة واحدة مركّزة على هدف واحد: يبعتلك رسالة، يحجز، أو يشتري.","One page focused on one goal: a message, a booking or a sale."],
+    ["تطبيقات الويب","Web apps","تطبيق يفتح من المتصفح على الموبايل من غير تحميل من متجر، ويشتغل زي التطبيق.","An app that opens in the phone browser with no store download, and feels like an app."],
+    ["أنظمة إدارة المحلات","Shop management systems","دفتر حسابات، بضاعة، عملاء وتقارير — الأرقام بتتجمّع لوحدها.","Ledger, stock, customers and reports — the numbers add themselves up."],
+    ["الكتالوجات الإلكترونية","Digital catalogues","كتالوج بالصور والأسعار، والعميل يختار ويبعت الطلب كله في رسالة واحدة.","A catalogue with photos and prices, and the whole order sent in one message."],
+    ["مواقع طبية وتعليمية","Medical and education sites","حجز مواعيد للعيادات، ومنصات كورسات ودروس للتعليم.","Appointment booking for clinics, and course or lesson platforms."],
+    ["صيانة وتحديث المواقع","Maintenance and updates","إصلاح مشاكل، تحديث محتوى، وتحسين سرعة موقعك الحالي.","Fixing problems, updating content and speeding up your current site."]
+  ];
+  let n = 0;
+  for (const [ar, en, dar, den] of SRC) {
+    await F.addDoc(F.collection(DB, "services"), { title_ar: ar, title_en: en, desc_ar: dar, desc_en: den, createdAt: F.serverTimestamp() });
+    n++;
+  }
+  msg("اتضاف " + n + " خدمة."); loadAll();
+}
+
 /* ---------------------------------------------------------------- requests */
 function renderRequests() {
   const host = el("requestsList");
@@ -227,6 +246,7 @@ document.addEventListener("DOMContentLoaded", () => {
   el("serviceForm").addEventListener("submit", saveService);
   el("settingsForm").addEventListener("submit", saveSettings);
   el("seedBtn").addEventListener("click", seedProjects);
+  el("seedSvcBtn").addEventListener("click", seedServices);
   el("newProjectBtn").addEventListener("click", () => fillProjectForm(null));
   init().catch((e) => msg("Firebase مش محمّل: " + e.message, "err"));
 });
