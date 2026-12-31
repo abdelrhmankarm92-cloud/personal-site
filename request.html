@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>اطلب موقعك — NEXORA EGYPT</title>
-<meta name="description" content="املا نموذج طلب الموقع، والرسالة بتتفتح على واتساب جاهزة: نوع المشروع، الوصف، الميزانية والخصائص.">
+<meta name="description" content="املا نموذج طلب الموقع، والرسالة بتتفتح على واتساب جاهزة: <span data-i18n="req.type">نوع المشروع</span>، الوصف، الميزانية والخصائص.">
 <meta name="theme-color" content="#08070a">
 <link rel="canonical" href="https://nexora-mu-jade.vercel.app/request.html">
 <meta property="og:type" content="website">
@@ -84,8 +84,8 @@
   <div class="wrap" style="max-width:760px">
     <form class="form card--flat" id="reqForm" novalidate>
       <div class="grid grid--2" style="gap:14px">
-        <label class="field"><span>اسمك</span><input type="text" name="name" placeholder="مثال: محمد أحمد" required></label>
-        <label class="field"><span>رقم الواتساب أو الإيميل</span><input type="text" name="contact" placeholder="01xxxxxxxxx" required></label>
+        <label class="field"><span><span data-i18n="req.name">اسمك</span></span><input type="text" name="name" placeholder="مثال: محمد أحمد" required></label>
+        <label class="field"><span><span data-i18n="req.contact">رقم الواتساب أو الإيميل</span></span><input type="text" name="contact" placeholder="01xxxxxxxxx" required></label>
         <label class="field"><span>نوع المشروع</span>
           <select name="type" required>
             <option value="موقع ويب">موقع ويب</option>
@@ -98,7 +98,7 @@
             <option value="صيانة موقع موجود">صيانة موقع موجود</option>
           </select>
         </label>
-        <label class="field"><span>الميزانية التقديرية</span>
+        <label class="field"><span><span data-i18n="req.budget">الميزانية التقديرية</span></span>
           <select name="budget">
             <option value="لسه مش محدد">لسه مش محدد</option>
             <option value="أقل من 3000 جنيه">أقل من 3000 جنيه</option>
@@ -108,11 +108,11 @@
           </select>
         </label>
       </div>
-      <label class="field"><span>وصف المشروع</span>
+      <label class="field"><span><span data-i18n="req.desc">وصف المشروع</span></span>
         <textarea name="desc" rows="5" placeholder="مثال: عندي محل ملابس وعايز متجر يعرض المنتجات والعميل يطلب على واتساب" required></textarea>
       </label>
       <fieldset class="field" style="border:0;padding:0;margin:0">
-        <span style="display:block;margin-bottom:8px">الخصائص المطلوبة</span>
+        <span style="display:block;margin-bottom:8px"><span data-i18n="req.feats">الخصائص المطلوبة</span></span>
         <div class="checks">
           <label><input type="checkbox" name="feat" value="عرض منتجات"> عرض منتجات</label>
           <label><input type="checkbox" name="feat" value="طلب على واتساب"> طلب على واتساب</label>
@@ -124,8 +124,8 @@
           <label><input type="checkbox" name="feat" value="تقارير"> تقارير</label>
         </div>
       </fieldset>
-      <button class="btn btn--primary btn--block" type="submit">إرسال الطلب على واتساب</button>
-      <p class="form__note" id="reqNote">الرسالة بتتفتح في واتساب ومش بتتبعت لوحدها — إنت اللي بتضغط إرسال.</p>
+      <button class="btn btn--primary btn--block" type="submit"><span data-i18n="req.submit">إرسال الطلب على واتساب</span></button>
+      <p class="form__note" id="reqNote"><span data-i18n="req.note">الرسالة بتتفتح في واتساب ومش بتتبعت لوحدها — إنت اللي بتضغط إرسال.</span></p>
     </form>
   </div>
 </section>
