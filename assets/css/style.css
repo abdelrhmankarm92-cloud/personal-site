@@ -327,3 +327,6 @@ body::after{
 .tag--contacted{background:rgba(255,196,0,.14);color:#ffe08a}
 .tag--done{background:rgba(47,191,113,.14);color:#b8f3d0}
 @media (max-width:560px){.row{flex-wrap:wrap}.row__acts{width:100%;justify-content:flex-end}}
+
+/* hidden must win over component display rules */
+[hidden]{display:none !important}
